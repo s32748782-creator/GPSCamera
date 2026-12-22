@@ -33,6 +33,15 @@ jobs:
           name: snapshots
           path: ${{ runner.temp }}/snapshots
 
+      - name: 暫時輸出截圖
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/snapshots"
+          for f in *.png; do
+            sips -s format jpeg -s formatOptions 60 -Z 1100 "$f" --out "$f.jpg" >/dev/null
+            echo "SNAP $f $(base64 -i "$f.jpg" | tr -d '\n')"
+          done
+
       - name: 編譯
         run: |
           xcodebuild -project GPSCamera.xcodeproj -target GPSCamera \

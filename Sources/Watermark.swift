@@ -33,8 +33,10 @@ enum Watermark {
         var fs = short * s.fontRatio
         var m = measure(fs)
         let available = max(canvas.width - mx * 2, 1)
-        let needed = m.text.width + m.pad * 2
-        if needed > available {      // 太寬就縮小，文字不會被切掉
+        // 太寬就縮小，文字不會被切掉。字越小字距比例越寬，縮一次可能不夠
+        for _ in 0..<8 {
+            let needed = m.text.width + m.pad * 2
+            guard needed > available else { break }
             fs *= available / needed * 0.99
             m = measure(fs)
         }

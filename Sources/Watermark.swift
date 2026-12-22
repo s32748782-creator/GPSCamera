@@ -61,8 +61,8 @@ enum Watermark {
         var attrs: [NSAttributedString.Key: Any] = [.font: f, .foregroundColor: UIColor(hex: s.colorHex)]
         if s.background == .shadow {
             let shadow = NSShadow()
-            shadow.shadowColor = UIColor.black.withAlphaComponent(0.6)
-            shadow.shadowBlurRadius = l.fontSize * 0.12
+            shadow.shadowColor = UIColor.black.withAlphaComponent(0.25)
+            shadow.shadowBlurRadius = l.fontSize * 0.08
             shadow.shadowOffset = .zero
             attrs[.shadow] = shadow
         }

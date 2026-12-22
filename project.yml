@@ -7,7 +7,9 @@ targets:
   GPSCamera:
     type: application
     platform: iOS
-    sources: [GPSCameraApp.swift]
+    sources: [Sources]
+    scheme:
+      testTargets: [GPSCameraTests]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.gpscamera.app
@@ -18,12 +20,23 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: "YES"
         INFOPLIST_KEY_CFBundleDisplayName: 定位相機
-        INFOPLIST_KEY_NSCameraUsageDescription: 用來拍照
-        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: 用來在照片上加上經緯度
-        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: 用來把照片存進相簿
+        INFOPLIST_KEY_NSCameraUsageDescription: 用來拍攝要加上經緯度與日期時間的照片
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: 用來在照片加上拍攝地點的經緯度，只在使用 App 時取得
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: 用來把拍好的照片存進相簿，不會讀取其他照片
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
         INFOPLIST_KEY_UIRequiresFullScreen: "YES"
         CODE_SIGNING_ALLOWED: "NO"
         CODE_SIGNING_REQUIRED: "NO"
         CODE_SIGN_IDENTITY: ""
+  GPSCameraTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: GPSCamera
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: "YES"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: "NO"

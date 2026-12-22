@@ -19,6 +19,20 @@ jobs:
       - name: 產生 Xcode 專案
         run: xcodegen generate
 
+      - name: 測試
+        run: |
+          mkdir -p "$RUNNER_TEMP/snapshots"
+          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid')
+          TEST_RUNNER_SNAPSHOT_DIR="$RUNNER_TEMP/snapshots" xcodebuild test \
+            -project GPSCamera.xcodeproj -scheme GPSCamera \
+            -destination "id=$UDID"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: snapshots
+          path: ${{ runner.temp }}/snapshots
+
       - name: 編譯
         run: |
           xcodebuild -project GPSCamera.xcodeproj -target GPSCamera \
@@ -34,6 +48,7 @@ jobs:
           zip -qry GPSCamera.ipa Payload
 
       - name: 發佈到 Releases（手機直接下載）
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

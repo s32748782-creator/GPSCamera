@@ -102,8 +102,6 @@ final class SnapshotTests: XCTestCase {
         let regular = CGSize(width: 393, height: 852), small = CGSize(width: 375, height: 667)
 
         try await snap(OnboardingView {}, small, "\(dir)/onboarding-small.png")
-        try await snap(CameraView().environmentObject(store), regular, "\(dir)/camera.png")
-        try await snap(CameraView().environmentObject(store), small, "\(dir)/camera-small.png")
         try await snap(SettingsView(coordinate: nil).environmentObject(store), regular, "\(dir)/settings-default.png")
         store.watermark.background = .box
         store.watermark.corner = .topRight
@@ -111,6 +109,8 @@ final class SnapshotTests: XCTestCase {
         store.watermark.use24Hour = false
         store.watermark.coordinateFormat = .dms
         try await snap(SettingsView(coordinate: nil).environmentObject(store), small, "\(dir)/settings-custom-small.png")
+        // 相機畫面會觸發系統權限視窗，之後的截圖會變空白，所以放最後
+        try await snap(CameraView().environmentObject(store), small, "\(dir)/camera-small.png")
     }
 
     @MainActor
